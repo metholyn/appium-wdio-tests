@@ -1,0 +1,6 @@
+node_modules/
+app/*.apk
+allure-results/
+errorShots/
+npm-debug.log*
+.DS_Store
