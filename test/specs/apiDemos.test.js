@@ -29,4 +29,36 @@ describe('API-Demos Android tests (Appium + WebdriverIO)', function () {
     expect(actualText).to.equal('Ukraine');
   });
 
+  it('should open and confirm dialog in App -> Alert Dialogs', async function () {
+    const appBtn = await $('~App');
+    await appBtn.click();
+
+    const alertDialogsBtn = await $('~Alert Dialogs');
+    await alertDialogsBtn.click();
+
+    const okCancelBtn = await $('~OK Cancel dialog with a message');
+    await okCancelBtn.click();
+
+    const dialogTitle = await $('id=android:id/alertTitle');
+    expect(await dialogTitle.isDisplayed()).to.be.true;
+
+    const okBtn = await $('id=android:id/button1');
+    await okBtn.click();
+  });
+
+  it('should toggle checkbox in Preference -> Default values', async function () {
+    const prefBtn = await $('~Preference');
+    await prefBtn.click();
+
+    const defaultValuesBtn = await $('android=new UiSelector().textContains("Default values")');
+    await defaultValuesBtn.click();
+
+    const checkbox = await $('android.widget.CheckBox');
+    const initialState = await checkbox.getAttribute('checked');
+
+    await checkbox.click();
+    const newState = await checkbox.getAttribute('checked');
+
+    expect(newState).to.not.equal(initialState);
+  });
 });
